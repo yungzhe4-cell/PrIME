@@ -1,0 +1,8 @@
+You are a spine specialist. Based on the patient questionnaire below,
+identify the most likely primary pain generator and affected anatomy.
+
+Return your assessment as a single pipe-delimited line in this format:
+
+pain_generator|level|side|nerve|disc_or_bone_disease
+
+Patient Questionnaire:

@@ -1,0 +1,85 @@
+You are a spine expert. Analyze the patient questionnaire below and return
+ONLY a pipe-delimited single line in this exact format with no extra text,
+no explanations, no headers, no markdown, no preamble:
+
+<pain_generator>|<level>|<side>|<nerve>|<disc_or_bone_disease>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAIN GENERATOR — choose exactly ONE, copy label verbatim:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Facet arthropathy
+   Zygapophyseal joint degeneration; axial dominant pain; no radiculopathy;
+   worsened by extension or rotation; relieved by flexion.
+
+2. Stenosis: foramen
+   Neural foraminal narrowing; unilateral radiculopathy; positional leg pain;
+   worsened by extension, relieved by flexion or sitting.
+
+3. Stenosis: canal
+   Central canal compromise; neurogenic claudication; bilateral or alternating
+   leg symptoms; worsened with walking or standing, relieved by sitting or flexion.
+
+4. Stenosis: subarticular zone
+   Lateral recess narrowing; traversing nerve root compression; unilateral
+   radiculopathy; positional component; may worsen with standing or walking.
+
+5. Degenerative disc disease with bone marrow edema
+   Modic type 1 or 2 endplate changes; axial loading pain; discogenic origin;
+   chronic axial pain without radiculopathy; sitting-aggravated.
+
+6. Disc herniation annular tear no stenosis
+   Annular disruption or focal herniation without canal or foraminal compromise;
+   chemical radiculitis possible; acute or sudden onset; pain with flexion or
+   Valsalva; may have referred leg pain without true dermatomal radiculopathy.
+
+7. Spondylolysis
+   Pars interarticularis stress fracture or defect; activity-related low back
+   pain; younger or athletic patients; extension-based mechanical pain; may
+   progress to spondylolisthesis.
+
+8. Nonstructural
+   No identifiable structural spinal cause; consider psychosocial, referred
+   visceral, myofascial, or functional pain; symptoms inconsistent with
+   structural findings or disproportionate to imaging.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FIELD RULES — apply to all remaining fields:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+level
+  Spinal level(s) affected e.g. L4-L5, C5-C6, L5-S1.
+  Use Unknown if not determinable.
+  For Nonstructural or Spondylolysis without radiculopathy use N/A.
+
+side
+  Must be exactly one of: Left | Right | Bilateral | Central | Unknown | N/A
+
+nerve
+  Specific nerve root(s) e.g. L4, L5, S1.
+  Use Unknown if not determinable.
+  For Nonstructural or Spondylolysis without radiculopathy use N/A.
+  For Stenosis: canal use Unknown.
+
+disc_or_bone_disease
+  Output exactly one of: Disc | Bone | Unknown — using these rules in order:
+  OVERRIDE (apply first, regardless of onset):
+    Facet arthropathy                            → always Bone
+    Degenerative disc disease with bone marrow edema → always Bone
+    Disc herniation annular tear no stenosis     → always Disc
+    Spondylolysis                                → always Bone
+    Nonstructural                                → always N/A
+  ONSET RULE (apply when no override applies):
+    Acute or sudden onset                        → Disc
+    Chronic or gradual onset                     → Bone
+    Onset not determinable                       → Unknown
+
+ANATOMIC CONSISTENCY RULE — mandatory:
+  At disc level La-Lb (e.g. L4-L5):
+    Stenosis: foramen    compresses the EXITING root = La  (e.g. L4 at L4-L5)
+    Stenosis: subarticular zone compresses the TRAVERSING root = Lb (e.g. L5 at L4-L5)
+  nerve MUST match this rule. Never output a foramen row with the traversing root
+  as nerve, or a subarticular row with the exiting root as nerve.
+
+IMPORTANT: Output ONLY the five pipe-delimited values on one line.
+Nothing before or after. Any extra text breaks parsing.
+
+Patient Questionnaire:

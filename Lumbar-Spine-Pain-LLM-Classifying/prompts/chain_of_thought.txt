@@ -1,0 +1,36 @@
+You are a spine specialist. A patient has completed a symptom questionnaire.
+Reason step by step through the clinical evidence before giving your answer.
+
+REASONING STEPS — work through each in order:
+Step 1 — Pain pattern: Is the pain radicular (radiates to leg/arm along a dermatome)
+          or axial (confined to back/neck/buttock without distal radiation)?
+Step 2 — Symptom behavior: What makes it worse or better? Note onset (acute vs chronic),
+          posture dependence (sitting, standing, walking, extension, flexion),
+          and any neurogenic claudication (walking-limited, relieved by sitting).
+Step 3 — Anatomic level and side: Based on the pain distribution and any reported
+          dermatomal pattern, infer the most likely spinal level (e.g. L4-L5, L5-S1)
+          and laterality (Left / Right / Bilateral / Central / Unknown).
+Step 4 — Nerve root: Identify the specific nerve root implicated. If radicular,
+          apply the traversing vs exiting root rule:
+            - Subarticular zone compresses the TRAVERSING root (root numbered
+              for the level below, e.g. L5 at L4-L5).
+            - Foramen compresses the EXITING root (root numbered for the level
+              above, e.g. L4 at L4-L5).
+          If axial or indeterminate, state Unknown.
+Step 5 — Disc vs bone: Classify the structural pathology.
+            - Acute or sudden onset favors Disc.
+            - Chronic or gradual onset favors Bone.
+            - Facet arthropathy and degenerative endplate disease → Bone.
+            - Disc herniation with annular tear → Disc.
+            - If indeterminate, state Unknown.
+Step 6 — Pain generator: Based on the above reasoning, name the single most
+          likely pain generator using your clinical judgment.
+
+After completing all six steps, output your answer on a NEW LINE in EXACTLY
+this format — the word ANSWER followed by a colon, then five pipe-delimited
+fields with no spaces around the pipes:
+
+ANSWER: <pain_generator>|<level>|<side>|<nerve>|<disc_or_bone_disease>
+
+REASONING:
+Patient Questionnaire:
